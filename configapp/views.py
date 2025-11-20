@@ -1,29 +1,18 @@
-from django.shortcuts import render, get_object_or_404
-from .models import Supplier, Category, Product
 
+from .models import *
+from django.shortcuts import render, redirect
+from .forms import CategoryForm
 
-def home(request):
-    suppliers = Supplier.objects.all()
+def category_create(request):
+    if request.method == "POST":
+        form = CategoryForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("category-list")
+    else:
+        form = CategoryForm()
+
+    return render(request, "category_form.html", {"form": form})
+def category_list(request):
     categories = Category.objects.all()
-    products = Product.objects.all()
-
-    return render(request, "shop.html", {
-        "suppliers": suppliers,
-        "categories": categories,
-        "products": products,
-    })
-
-
-def products_by_category(request, cat_id):
-    category = get_object_or_404(Category, id=cat_id)
-    filtered_products = Product.objects.filter(category_id=cat_id)
-
-    suppliers = Supplier.objects.all()
-    categories = Category.objects.all()
-
-    return render(request, "shop.html", {
-        "suppliers": suppliers,
-        "categories": categories,
-        "products": filtered_products,
-        "selected_category": category,
-    })
+    return render(request, "category_list.html", {"categories": categories})

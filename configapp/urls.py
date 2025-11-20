@@ -1,7 +1,7 @@
 from django.urls import path
-from . import views
+from .views import category_create, category_list
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('category/<int:cat_id>/', views.products_by_category, name='products_by_category'),
+    path("categories/", category_list, name="category-list"),
+    path("categories/create/", category_create, name="category-create"),
 ]

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Categories</h2>
+
+<ul>
+    {% for c in categories %}
+    <li>
+        {{ c.category_name }} — {{ c.created_ed }}
+    </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
